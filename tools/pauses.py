@@ -28,7 +28,7 @@ def insert(mp3, at, secs):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', mp3, '-filter_complex',
                     f'[0:a]atrim=0:{at:.3f},asetpts=N/SR/TB[a];anullsrc=r=44100:cl=mono,atrim=0:{secs:.3f}[s];'
                     f'[0:a]atrim={at:.3f},asetpts=N/SR/TB[b];[a][s][b]concat=n=3:v=0:a=1',
-                    '-ac', '1', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '64k', tmp], check=True)
+                    '-ac', '1', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '96k', tmp], check=True)
     shutil.move(tmp, mp3)
 
 
