@@ -301,5 +301,7 @@
       "note": "Op jieda Sied stone de Bibelstalen, soo daut Jie de gaunze Jeschicht tosaume nolase kjennt."
     }
   },
-  "cues": {}
+  "cues": {
+    "garden": [0.0, 7.86, 13.73, 19.36, 23.44]
+  }
 }

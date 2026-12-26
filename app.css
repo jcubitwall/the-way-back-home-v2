@@ -195,3 +195,7 @@ html[lang=ja] .big{line-height:1.3}
 .msgf .err{margin:0;color:#B3261E;font-size:14px}
 .msgf .done{text-align:center;padding:14px 0 6px;display:flex;flex-direction:column;gap:14px}
 .msgf .done .big{font-size:44px}
+
+/* audio-only languages (Plautdietsch): no words on the pages, so no blur or colour over the picture either.
+   Only the strip below the picture on tall phones stays filled with the soft copy of the picture. */
+.audio-only .pg:not(.cover) .soft,.audio-only .pg:not(.cover) .shade{display:none}

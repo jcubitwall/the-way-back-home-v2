@@ -24,6 +24,7 @@ const SCRIPT = {
   zh: ['Noto Sans SC', 1.6], ja: ['Noto Sans JP', 1.6], ko: ['Noto Sans KR', 1.55]
 };
 
+let VOICE = false, SPEAKS = false;
 let S, LANGS, META, T, EN, L, V = 'dev', UI;
 let secs = [], cur = 0, trk = null, N = 0, OFF = 0;  // OFF: the cover has no page number, so the first story page is page 1
 const book = $('#book');
@@ -38,6 +39,9 @@ async function boot() {
   LANGS = await getJSON('content/languages.json');
   L = pickLang();
   META = LANGS.langs[L];
+  // "audioOnly" (Plautdietsch): pictures and a voice, no words on the pages; it plays as far as it has been recorded
+  VOICE = !!META.audioOnly; SPEAKS = META.narration || VOICE;
+  document.documentElement.classList.toggle('audio-only', VOICE);
   if (!META.ready && !PREVIEW) { location.replace(ROOT + 'languages.html'); return; }
   const [t, en] = await Promise.all([getJSON(`content/i18n/${L}.json`), L === 'en' ? null : getJSON('content/i18n/en.json')]);
   T = t; EN = en || t;
@@ -126,7 +130,9 @@ function pageHTML(pg, i) {
   const art = `art/${pg.art}`;
   let body = '';
   if (pg.kind === 'cover') {
-    body = `<h1>${tx(T.pages.cover ? T.pages.cover.title : T.title)}</h1><div class="subrow"><p class="sub">${tx(d.subtitle)}</p><span class="mslot"></span></div><div class="cfoot"><button class="qr" id="qr" aria-label="${esc(UI.share || 'Share')}"></button><div class="ctas">${META.narration || DEMO ? `<button class="cta alt" data-listen>${ICON.speaker}<span>${esc(d.listen || UI.read)}</span></button>` : ''}<button class="cta alt" data-go="1">${BOOK}<span>${esc(d.cta)}</span></button></div></div>`;
+    body = `<h1>${tx(T.pages.cover ? T.pages.cover.title : T.title)}</h1><div class="subrow"><p class="sub">${tx(d.subtitle)}</p><span class="mslot"></span></div><div class="cfoot"><button class="qr" id="qr" aria-label="${esc(UI.share || 'Share')}"></button><div class="ctas">${SPEAKS || DEMO ? `<button class="cta alt" data-listen>${ICON.speaker}<span>${esc(d.listen || UI.read)}</span></button>` : ''}${VOICE ? '' : `<button class="cta alt" data-go="1">${BOOK}<span>${esc(d.cta)}</span></button>`}</div></div>`;
+  } else if (VOICE) {
+    body = '';
   } else if (pg.kind === 'story') {
     const lines = d.text.flat();
     body = `<div class="full"><p class="num">${i + 1 - OFF}</p>${d.text.map(p => `<p class="para">${p.map(tx).join(J())}</p>`).join('')}<p class="ref">${tx(d.ref)}</p></div>` +
@@ -445,11 +451,12 @@ async function speak() {
   if (mPlaying && mPlaying.hushed && mPlaying.name === pg.mood) { glide(mPlaying.g.gain, 1, XFADE); mPlaying.hushed = false; }  // music back after a hushed scene
   setMood(pg.mood);
   let buf = null, cues, dur;
-  if (META.narration && !DEMO) {
+  if (SPEAKS && !DEMO) {
     try { buf = await loadBuf(url(`audio/${L}/${pg.id}.mp3`)); } catch (e) { buf = null; }
     if (!live()) return;
+    if (!buf && VOICE) { setRead(false); autoClips(me); return; }   // no words to show instead: stop here
   }
-  if (buf) { dur = buf.duration; const c = (T.cues || {})[pg.id]; cues = c && c.length === lines.length ? c : estimate(lines, dur); }
+  if (buf) { dur = buf.duration; const c = (T.cues || {})[pg.id]; cues = c && (VOICE || c.length === lines.length) ? c : estimate(lines, dur); }
   else { dur = lines.reduce((a, s) => a + 1.2 + s.length / 14, 0) || 3; cues = estimate(lines, dur); }
   const clips = (pg.clips || []).map((c, j) => ({ ...c, j, t: (cues[c.sentence || 0] || 0) + (c.offset || 0), done: false }));
   let t0 = 0, paused = false, ended = false, scenes = Promise.resolve();
@@ -489,7 +496,7 @@ async function speak() {
     setTimeout(tick, 40);
   };
   start(0); setCap(me, 0); tick();
-  if (me + 1 < N && META.narration && !DEMO) loadBuf(url(`audio/${L}/${S.pages[me + 1].id}.mp3`)).catch(() => {});
+  if (me + 1 < N && SPEAKS && !DEMO) loadBuf(url(`audio/${L}/${S.pages[me + 1].id}.mp3`)).catch(() => {});
 }
 function setRead(on) {
   reading = on; book.classList.toggle('listening', on);
@@ -689,7 +696,7 @@ function setupOffline() {
 }
 function setupControls() {
   const read = $('#read');
-  read.hidden = !(META.narration || DEMO);
+  read.hidden = !(SPEAKS || DEMO);
   read.innerHTML = ICON.speaker; read.setAttribute('aria-label', UI.read); read.title = UI.read;
   read.onclick = () => setRead(!reading);
   const home = $('#homeBtn'); home.setAttribute('aria-label', UI.home || 'Home'); home.title = UI.home || 'Home';
