@@ -3,7 +3,7 @@
   "title": "De Wajch no Hüs",
   "ui": {
     "cards": "QR-Koate drekje",
-    "cardsscan": "Scan, lees en hea ommesonst",
+    "cardsscan": "Scan en horch ommesonst",
     "cardshelp": "Drekj dise Sied, schnied lanjst de Linjes en jeef de Koate wieda.",
     "print": "Drekje",
     "resources": "Material",
@@ -35,7 +35,7 @@
       "title": "De Wajch no Hüs",
       "subtitle": "Onse Jeschicht ut de Bibel",
       "cta": "Läs",
-      "listen": "Hea too"
+      "listen": "Horchen"
     },
     "garden": {
       "text": [
