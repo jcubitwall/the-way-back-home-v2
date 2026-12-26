@@ -177,8 +177,10 @@
       "name": "Plautdietsch",
       "english": "Plautdietsch",
       "dir": "ltr",
-      "ready": false,
-      "audioOnly": true
+      "ready": true,
+      "audioOnly": true,
+      "narration": true,
+      "video": false
     }
   }
 }
