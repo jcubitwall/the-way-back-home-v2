@@ -35,7 +35,11 @@ def main():
             while k + 1 < len(gaps) and gaps[k + 1][0] - gaps[k][1] < 0.12:   # a click, not speech: keep trimming
                 k += 1
             a = max(0, gaps[k][1] - 0.25)
-        b = min(total, gaps[-1][0] + 0.45) if gaps and gaps[-1][1] > total - 0.05 else total
+        b, k = total, len(gaps) - 1
+        if gaps and gaps[-1][1] > total - 0.05:
+            while k > 0 and gaps[k][0] - gaps[k - 1][1] < 0.12:   # the tap that stops the recording is not speech either
+                k -= 1
+            b = min(total, gaps[k][0] + 0.45)
         level = float(re.findall(r'I:\s+(-[\d.]+) LUFS', ff(src, 'ebur128'))[-1])
         out = path('audio', code, pid + '.mp3')
         af = f'volume={LUFS - level:.2f}dB,alimiter=limit={PEAK}dB:level=false,afade=t=in:d=0.05,afade=t=out:st={b - a - 0.2:.3f}:d=0.2'
