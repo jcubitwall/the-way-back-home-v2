@@ -30,7 +30,11 @@ def main():
         pid = pages[int(n)]['id']
         total = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout)
         gaps = pauses(src)
-        a = max(0, gaps[0][1] - 0.25) if gaps and gaps[0][0] < 0.05 else 0
+        a, k = 0, 0
+        if gaps and gaps[0][0] < 0.05:
+            while k + 1 < len(gaps) and gaps[k + 1][0] - gaps[k][1] < 0.12:   # a click, not speech: keep trimming
+                k += 1
+            a = max(0, gaps[k][1] - 0.25)
         b = min(total, gaps[-1][0] + 0.45) if gaps and gaps[-1][1] > total - 0.05 else total
         level = float(re.findall(r'I:\s+(-[\d.]+) LUFS', ff(src, 'ebur128'))[-1])
         out = path('audio', code, pid + '.mp3')
