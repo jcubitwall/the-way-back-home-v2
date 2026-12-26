@@ -34,7 +34,7 @@
       "close": "Toomoake"
     },
     "cards": "QR-Koate drekje",
-    "cardsscan": "Scan en horch ommesonst",
+    "cardsscan": "Scan en läs ooda horch ommesonst",
     "cardshelp": "Drekj dise Sied, schnied lanjst de Linjes en jeef de Koate wieda.",
     "print": "Drekje"
   },
@@ -42,19 +42,19 @@
     "cover": {
       "title": "De Wajch no Hüs",
       "subtitle": "Onse Jeschicht ut de Bibel",
-      "cta": "Läs",
+      "cta": "Läsen",
       "listen": "Horchen"
     },
     "garden": {
       "text": [
         [
-          "Em Aunfang muak Gott aules: dän Himmel, de Beem, de Blomen en de Vejel."
+          "Am Aunfang muak Gott aules: dän Himmel, de Ieed, de Beem, de Blomen en de Vejel."
         ],
         [
           "Dan muak hee dän ieschten Maun en de ieschte Fru, Odam en Eva.",
-          "Gott wia bie an em Goaden Eden, wua see tüs wieren.",
-          "See wieren soo jearn bie am, en hee haud an leef.",
-          "Aules wia vollkomen goot."
+          "Gott wia väl em Goaden Eden met an, wua see tüs jehieeden.",
+          "See jlieken am, en hee haud an väl leef.",
+          "Aules wia sea scheen en goot."
         ]
       ],
       "ref": "1. Mose 1–2"
@@ -62,12 +62,12 @@
     "rule": {
       "text": [
         [
-          "Gott jeef Odam en Eva aule Beem em Goaden, om von to äte – bloos eenen nich."
+          "Gott jeef Odam en Eva aule Beem em Goaden toom Äten, bloos een Boom nich."
         ],
         [
-          "„Äte nich von dän Boom“, saed Gott. „Wan jie doavon äte, woare jie stoawe.“",
-          "Odam wees op dän Boom, soo daut Eva daut nich vejäte wurd.",
-          "Daut wia bloos eene eenfache Rejel von en Voda, dee an leef haud."
+          "„Ät nich von dän Boom“, saed Gott. „Wan jie doavon äten, dan woa jie stoawen.“",
+          "Odam wees no dän Boom, soo daut Eva daut nich vejäten wurd.",
+          "Dit wia bloos eene eefache Rejel von en Voda, waut an sea leef haud."
         ]
       ],
       "ref": "1. Mose 2,16–17"
@@ -75,13 +75,14 @@
     "serpent": {
       "text": [
         [
-          "Eenes Dachs schlängeld sikj eene listje Schlang no Eva runja.",
-          "„Haft Gott daut werkjlich jesajcht?“, zischt see.",
-          "„Jie woare nich stoawe! Dee Frucht woat junt soo moake aus Gott!“"
+          "Een Dach kjeem eene listje Schlang rauf no Eva en saed:",
+          "„Haft Gott daut werkjlich jesajcht?",
+          "Jie woaren nich mol stoawen.",
+          "De Frucht woat junt soo moaken aus Gott.“"
         ],
         [
-          "Oba de Schlang läajd.",
-          "See wull, daut Eva Gott nich mea vetrue sull."
+          "Oba de Schlang deed läajen.",
+          "See wull, daut Eva sull Gott nich mea vetruen."
         ]
       ],
       "ref": "1. Mose 3,1–5"
@@ -89,16 +90,16 @@
     "fruit": {
       "text": [
         [
-          "Eva kjikjt de Frucht aun. See sach soo goot ut, daut see nenbeet.",
-          "Dan jeef see Odam uk waut, en hee aut uk doavon."
+          "Eva kjikjt no de Frucht. Daut lat soo scheen schmakjen, daut see aufbeet.",
+          "Dan jeef see Odam, en hee aut uk doavon."
         ],
         [
-          "Oh wee!",
-          "Toom aulaieschte Mol haude Menschen Gott nich jehorcht.",
+          "Oba waut haben dee jedonen!",
+          "Toom ieschten Mol haude Menschen Gott nich jehorcht.",
           "De Bibel nant daut Sind."
         ],
         [
-          "En de Schlang grinsd. Äa Plan haud jeklapt."
+          "De Schlang kjikjt vejneajt. Äa Plon haud werkjlich jeschauft."
         ]
       ],
       "ref": "1. Mose 3,6"
@@ -106,18 +107,19 @@
     "exile": {
       "text": [
         [
-          "De Sind väanderd aules. Nu haude Odam en Eva Angst en schämden sikj."
+          "De Sind veendad aules. Odam en Eva hauden Angst en schämden sikj."
         ],
         [
-          "Gott muak an Kjleeda ut Tierfale.",
-          "Oba doafäa mußten onschuldje Tieren stoawe."
+          "Gott muak an Kjleeda von Tieraläda.",
+          "Doabie musten onschuldje Tieren doot jemoakt woaren."
         ],
         [
-          "Oba Gott jeef an uk en Vespräakj.",
-          "Eenes Dachs wurd Eena kome, dee de Schlang dän Kopp tertreede en dän Wajch no Hüs wada opmoake wurd."
+          "Oba Gott vesproak an, daut een Dach wurd Wäa komen,",
+          "en dee wurd de Schlang dän Kopp tertreeden en dän Wajch no Hüs wada opmoaken."
         ],
         [
-          "Dan schekjt Gott an ut dän Goaden, en en Engel bewoakt dän Wajch trigj nenn."
+          "Dan schekjt Gott an ut dän Goaden rüt,",
+          "en en Enjel bewoakt de Däa, daut see nich kunnen trigj en Gott sien Goaden gonen."
         ]
       ],
       "ref": "1. Mose 3,15.21–24"
@@ -125,14 +127,14 @@
     "road": {
       "text": [
         [
-          "Odam en Eva kjreajen Kjinja, en äare Kjinja kjreajen wada Kjinja, emma wieda, bat to die en mie."
+          "Odam en Eva hauden Kjinja, en äare Kjinja hauden wada Kjinja, emma wada, bat die en ekj."
         ],
         [
-          "Kjikj mol, soo väle Menschen!",
-          "Jieda eena von an haft Sindflakje, jrod soo aus Odam en Eva."
+          "Kjikj mol hia, soo väl Menschen!",
+          "Jiedereena von an haft Sindenplakjen, krakjt soo aus Odam en Eva."
         ],
         [
-          "De Bibel sajt: Wie habe aule jesindicht, en onse Sind trant ons von Gott."
+          "De Bibel sajcht: Wie haben aule jesindicht, en onse Sinden holen ons wajch von Gott."
         ]
       ],
       "ref": "Römer 3,23; Römer 5,12; Jesaja 59,2"
@@ -140,17 +142,18 @@
     "test": {
       "text": [
         [
-          "Gott jeef ons tieen goode Rejels: de Tieen Jebooten."
+          "Gott jeef ons tieen goode Rejel: de Tieen Jebooten."
         ],
         [
-          "Hast du aul eemol jeloage? Uk bloos een eensjet Mol?",
-          "Hast du aul eemol waut jenome, waut die nich jehead?",
-          "Wan jo, dan best du en Läajna en en Deef.",
-          "Daut fält sikj nich goot, ooda?"
+          "Hast du mol jeloagen, villeicht bloos een Mol?",
+          "Hast du mol jestolen,",
+          "irjentwaut jenomen, waut nich die jehead?",
+          "Wan jo, dan best du en Läajna en en Deef."
         ],
         [
-          "En daut sent bloos twee von de tieen!",
-          "Soo aus Odam en Eva habe wie aule Gott sien Jesats jebroake, en onse Sind lat Flakje, dee wie nich vestoppe kjenne."
+          "En daut sent noch mol bloos twee von de tieen Jebooten.",
+          "Wie haben aule Gott sien Jesats jebroaken, krakjt aus Odam en Eva.",
+          "Onse Sindenplakjen kjenn wie nich vestäakjen."
         ]
       ],
       "ref": "2. Mose 20,1–17; Jakobus 2,10; Römer 3,19"
@@ -158,15 +161,15 @@
     "locked": {
       "text": [
         [
-          "Gott sien Jesats es soo aus en Spiejel. Daut wiest ons onse Sind, oba daut kaun dee nich auf wasche.",
-          "De Sind schlüt ons ut Gott sien Hüs ut, jrod soo aus Odam en Eva ut dän Goaden utjeschloote wurden."
+          "Gott sien Jesats es aus en Spiejel. Daut wiest ons onse Sind, oba kaun dee nich aufwauschen.",
+          "De Sind helt ons ut Gott sien Hüs rüt, krakjt aus Odam en Eva worden ut dän Goaden rüt jeholen."
         ],
         [
-          "Gott es goot en jerajcht, doarom kaun hee nich eenfach soo doone, aus wan onse Sind nie jeschehne wia.",
-          "De Bibel sajt: Wan wie met onse Sind stoawe, dan woare wie aun en Ort jestroft, dee Häl heet – fa emma wiet wajch von Gott."
+          "Gott es goot en jerajcht, doawäajen kaun hee nich soo doonen, aus wan onse Sind kjeenmol passieet wia.",
+          "De Bibel sajcht: Wan wie met onse Sinden stoawen, dan woa wie fa emma bestroft woaren en ne Hal, wiet wajch von Gott."
         ],
         [
-          "Daut es eene sea schlajchte Norecht."
+          "Dit es eene sea truarje Norecht."
         ]
       ],
       "ref": "Römer 3,20; Jakobus 1,23–24; Habakuk 1,13; Römer 6,23; Hebräer 9,27"
@@ -174,15 +177,16 @@
     "scrub": {
       "text": [
         [
-          "Wo kjenne wie onse Sind dan loos woare?",
-          "Vleicht vesieekje wie, dee auftoschrubbe: wan wie extra goot sent, ons entschuldje, ooda Sinndach no de Kjoakj gone.",
-          "Oba eagaul wo doll wie schrubbe – de Flakje gone nich auf."
+          "Woo woa wie onse Sinden loos woaren?",
+          "Väle jleewen, see kjennen sikj daut selfst loos wauschen,",
+          "met goode Woakjen doonen, ooda wan see no äare Kjoakj gonen.",
+          "Oba endoont woo sea wie proowen, de Plakjen komen nich loos."
         ],
         [
-          "Wan wie morjen goot sent, moakt daut nich wajch, waut wie vondoag vekjeat jedone habe.",
-          "Weetst du noch de Tieren, dee stoawe mußten, om Odam en Eva totodatje?",
-          "Uk fa ons mott eena aun onse Städ stone.",
-          "Oba wäa?"
+          "Uk wan wie morjen bloos raajcht doonen, gonen onse Sinden von vondoag noch nich wajch.",
+          "Aul de Tieren musten fa Odam en Eva äare Sinden doot jemoakt woaren.",
+          "En krakjt soo mott wäa stoawen fa onse Sinden.",
+          "Oba wäa wurd daut sennen?"
         ]
       ],
       "ref": "Jesaja 64,5; Jeremia 2,22; Epheser 2,8–9; Hebräer 9,22"
@@ -190,15 +194,16 @@
     "door": {
       "text": [
         [
-          "Nu kjemt de goode Norecht! Dee Eena es Jesus, Gott sien eajna Sän.",
-          "Hee wia aul em Goaden bie Odam en Eva, en hee es dee, dän Gott vesproake haud."
+          "Hia es de goode Norecht: Dee Eena, daut es Jesus, Gott sien eensja Sän.",
+          "Jesus es dee Eena, waut Gott Odam en Eva lang trigj em Goaden vesproaken haud."
         ],
         [
-          "Gott haud de Welt soo leef, daut hee Jesus schekjt, om ons no Hüs to hole.",
-          "Jesus saed: „Etj sie de Däa. Wäa derch mie nenkjemt, dee woat jerat woare.“"
+          "Gott haud de Welt soo leef, daut hee Jesus schekjt, om ons no Hüs to brinjen.",
+          "Jesus saed: „Ekj sie de Däa. Wäa derch mie nenkjemt, dee woat jerat woaren.“"
         ],
         [
-          "Doarom vetale Menschen, dee Jesus kjanne, soo jearn aundre: „Komt en kjikjt! Doa es en Wajch trigj no Gott!“"
+          "Menschen, waut Jesus kjanen, spreeden jearn de goode Norecht:",
+          "„Komm en kjikj, doa es en Wajch trigj no Gott!“"
         ]
       ],
       "ref": "Johannes 1,1–3; Johannes 3,16; Johannes 10,9; Johannes 14,6"
@@ -206,12 +211,13 @@
     "cross": {
       "text": [
         [
-          "Jesus haft nie jesindicht, nich een eensjet Mol.",
-          "Oba hee storf aun onse Städ aum Kjriez, soo aus de Tieren, dee fa Odam en Eva storwen."
+          "Jesus haft kjeenmol jesindicht, nich mol een eensjet Mol.",
+          "Oba hee storf aun onse Städ aum Kjriez.",
+          "Krakjt aus de Tieren, waut doa gaunz onschuldich wieren, musten fa Odam en Eva omjebrocht woaren."
         ],
         [
-          "Aul onse Sind wurd op am jelajcht, en hee druach de Strof, dee wie vedeent haude.",
-          "Daut deed Jesus, wiel hee ons leef haft."
+          "Aul onse Sinden worden opp am jelajcht, en hee druach de Strof, waut wie vedeent hauden.",
+          "Daut deed Jesus, wiel hee ons soo väl räakjnen deit."
         ]
       ],
       "ref": "2. Korinther 5,21; 1. Petrus 2,24; Jesaja 53,6"
@@ -219,16 +225,16 @@
     "choice": {
       "text": [
         [
-          "Nu mott jiedereena sikj entscheede.",
-          "Eenje sajen: „Nä, dankscheen“, en gone wajch."
+          "Nu mott jiedereena sikj selfst wälen.",
+          "Eenje sajen: „Dit es nich fa mie“, en gonen äaren ieejnen Wajch."
         ],
         [
-          "Aundre sajen to Gott: „Mie deit miene Sind leed. Etj gleew, daut Jesus aun miene Städ jestorwe es. Bitte vejeff mie en raed mie!“",
-          "Daut heet: sikj von de Sind auftokjeare en Jesus to vetrue."
+          "Aundre sajen to Gott: „Mie doonen miene Sinden sea leet. Ekj jleew, daut Jesus aun miene Städ jestorwen es. Vejeff mie en rad mie.“",
+          "Dit meent, von Sinden wajchdreien en Jesus vetruen."
         ],
         [
-          "Wan wie daut doone, nemmt Gott onse Sind wajch en trakjt ons Jesus siene Jerajchtichkeit aun.",
-          "Jesus haft die leef, en hee lat die selfst wähle."
+          "Wan wie daut doonen, nemt Gott onse Sinden wajch en trakjt ons Jesus siene Jerajchtichkjeit aun.",
+          "Jesus haft die leef, en hee lat die selfst wälen."
         ]
       ],
       "ref": "Markus 1,15; Römer 10,9.13; Johannes 3,18; Jesaja 61,10"
@@ -236,12 +242,14 @@
     "tomb": {
       "text": [
         [
-          "Dree Doag nodäm Jesus jestorwe wia, funge siene Frind sien Graf leddich.",
-          "Jesus läwd wada! Hee haud Sind en Doot besiejcht!"
+          "Dree Doag nodäm Jesus jestorwen wia, fungen siene Frind sien Grauf ladich.",
+          "Jesus läft wada!",
+          "Hee haud Sind en Doot äwawonnen."
         ],
         [
-          "Jiedereena, dee am vetrut, es soo rein en witt aus Schnee.",
-          "Daut Toa es op. Jesus haft dän Wajch no Hüs frie jemoakt!"
+          "Jiedereena, waut am vetrut, es soo rein en witt aus Schnee.",
+          "De Däa es nu op.",
+          "Jesus haft dän Wajch no Hüs wada opjemoakt."
         ]
       ],
       "ref": "1. Korinther 15,3–4; Jesaja 1,18; Offenbarung 7,14"
@@ -249,12 +257,12 @@
     "gates": {
       "text": [
         [
-          "Eenes Dachs woare aul dee, dee Jesus vetrue, derch dem Himmel siene opne Toare lope.",
-          "En Jesus woat jrod doa stone, met wiet opjemoakte Oarms."
+          "Een Dach woaren aule, dee waut Jesus nofoljen, derch dem Himmel siene opne Däa gonen.",
+          "En Jesus woat krakjt doa stonen met opne Oarms."
         ],
         [
-          "Dee selwja Jesus, dee Odam en Eva ut dän Goaden schekjt, woat siene Kjinja to Hüs welkom heete.",
-          "Du kaunst noch de Noabe en siene Henj seene – de Noabe von siene Leew."
+          "Deeselwja Jesus, dee Odam en Eva ut dän Goaden schekjt, woat siene Kjinja no Hüs welkomen.",
+          "Du kaust noch emma de Noaben aun siene Henj seenen, de Noaben von siene Leew."
         ]
       ],
       "ref": "Johannes 14,2–3; Johannes 20,27"
@@ -263,50 +271,51 @@
       "text": [
         [
           "En weetst du waut?",
-          "Gott woat aules nie moake: en niea Himmel en eene niee Ieed – noch scheena aus Eden!"
+          "Gott woat aules nie moaken: en niea Himmel en eene niee Ieed, noch bäta aus Eden."
         ],
         [
-          "Bat to dän Dach bed Jesus die, aundre de goode Norecht to vetale, soo daut dee uk dän Wajch no Hüs finge."
+          "Oba soo lang aus wie hia noch läwen, well Jesus haben, daut wie sellen dise goode Norecht wieda vetalen,",
+          "soo daut aundre uk dän Wajch no Hüs finjen."
         ]
       ],
       "ref": "Offenbarung 21,1.5; Matthäus 28,19–20"
     },
     "prayer": {
-      "title": "Wullst du Jesus nofolje?",
-      "intro": "Soo jeit daut, en dree Schrett:",
+      "title": "Wellst du Jesus nofoljen?",
+      "intro": "Hia es en Aunfang:",
       "steps": [
         {
           "key": "1",
-          "word": "Bekjenn",
-          "rest": "Gott, daut du jesindicht hast, en saj am, daut die daut leed deit."
+          "word": "Bekjan",
+          "rest": "to Gott, daut du jesindicht hast, en saj to am, daut die daut leet deit."
         },
         {
           "key": "2",
-          "word": "Gleew,",
-          "rest": "daut Jesus Gott sien Sän es, daut hee fa die jestorwe es en daut hee wada opjestone es."
+          "word": "Jleew,",
+          "rest": "daut Jesus Gott sien Sän es, daut hee fa die jestorwen es en daut hee wada oppjestonen es."
         },
         {
           "key": "3",
-          "word": "Entscheed die,",
-          "rest": "Jesus to vetrue en am jieden Dach notofolje."
+          "word": "Vetru",
+          "rest": "am gaunz, en doo am jieda Dach nofoljen."
         }
       ],
-      "prayer": "„Leewa Gott, etj weet, daut etj jesindicht ha, en daut deit mie leed. Dank, daut du Jesus jeschekjt hast, dee fa mie jestorwe en wada opjestone es. Bitte vejeff mie en moak mie rein. Etj well die nofolje. En Jesus sienem Nome, Amen.“",
-      "note": "Räd met diene Elta, dem Prädja ooda en Groota, dän du vetrust, äwa daut, waut du jebät hast.",
+      "prayer": "„Leewa Gott, ekj weet, daut ekj jesindicht ha, en daut deit mie leet. Ekj dank die, daut du Jesus jeschekjt hast, dee fa mie storf en wada oppjestonen es. Vejeff mie en moak mie rein. Ekj well die nofoljen. Ekj bäd daut en Jesus sienem Nomen. Amen.“",
+      "note": "Nu go en räd met aundre, waut uk Jesus kjanen, waut du jebät hast.",
       "ref": "Römer 10,9–10"
     },
     "grownups": {
       "title": "Fa Elta en Groote",
-      "intro": "Vesieekt nom Läse, dise Froagen tosaume to bespräakje.",
+      "intro": "Kaust du dise Froagen beauntwuaten?",
       "questions": [
-        "Waut wia de eene Rejel, dee Gott Odam en Eva jeef? Wuarom, meenst du, jeef hee dee?",
-        "Wuarom kunne de Kjinja äare Flakje nich auf schrubbe?",
-        "Waut deed Jesus, daut wie trigj no Gott kome kjenne?",
-        "Wo weete wie, daut Jesus läwt?",
-        "Waut heet daut, Jesus to vetrue? Wullst du daut uk?",
-        "Wäm kunnst du dise Wäakj de goode Norecht vetale?"
+        "Waut wia de eene Rejel, waut Gott Odam en Eva jeef? Fa waut jleewst du, jeef hee dise Rejel?",
+        "Fa waut kjennen wie ons nich selfst rein wauschen?",
+        "Waut haft Jesus jedonen, daut wie wada kjennen trigj no Gott komen?",
+        "Woo weet wie, daut Jesus wada läft?",
+        "Waut meent daut, Jesus to vetruen? Wellst du daut uk?",
+        "Wäm kaust du dise Wäakj dise goode Norecht vetalen?"
       ],
-      "note": "Op jieda Sied stone de Bibelstalen, soo daut Jie de gaunze Jeschicht tosaume nolase kjennt."
+      "note": "Opp jieda Sied stonen de Bibelstalen, soo daut du de gaunze Jeschicht noläsen kaust."
     }
   },
   "cues": {
@@ -319,13 +328,14 @@
     ],
     "rule": [
       0.0,
-      4.55,
+      6.4,
       12.2,
       17.85
     ],
     "serpent": [
       0.0,
       4.87,
+      7.6,
       10.24,
       13.33,
       15.92
@@ -334,7 +344,7 @@
       0.0,
       5.94,
       10.69,
-      11.48,
+      13.0,
       16.58,
       18.97
     ],
@@ -344,22 +354,24 @@
       10.26,
       14.8,
       18.8,
+      24.5,
       27.61
     ],
     "road": [
       0.0,
       8.24,
-      10.0,
+      10.39,
       15.6
     ],
     "test": [
       0.0,
-      5.88,
+      4.17,
+      7.86,
       9.88,
       12.61,
-      13.82,
       16.71,
-      21.07
+      21.07,
+      25.9
     ],
     "locked": [
       0.0,
@@ -373,11 +385,13 @@
       7.03,
       13.83,
       20.96,
-      28.67
+      27.51,
+      32.74
     ],
     "cross": [
       0.0,
       5.2,
+      8.57,
       15.84,
       22.34
     ],
@@ -385,32 +399,58 @@
       0.0,
       3.17,
       8.4,
-      17.07,
+      18.48,
       22.68,
-      31.09
+      29.22
     ],
     "tomb": [
-      0.0
+      0.0,
+      5.98,
+      8.07,
+      10.58,
+      15.59,
+      17.45
     ],
     "gates": [
-      0.0
+      0.0,
+      7.27,
+      11.13,
+      18.82
     ],
     "new-earth": [
-      0.0
+      0.0,
+      1.89,
+      9.37,
+      16.91
     ],
     "prayer": [
-      0.0
+      0.0,
+      2.31,
+      4.49,
+      11.16,
+      19.64,
+      23.65,
+      48.56
     ],
     "grownups": [
-      0.0
+      0.0,
+      0.3,
+      3.98,
+      12.05,
+      15.58,
+      20.17,
+      23.65,
+      30.25,
+      34.2
     ],
     "scrub": [
       0.0,
       3.17,
+      6.96,
       13.81,
       18.38,
       25.26,
-      30.56,
+      30.07,
       34.66
     ]
   }

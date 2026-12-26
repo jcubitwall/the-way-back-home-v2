@@ -178,7 +178,6 @@
       "english": "Plautdietsch",
       "dir": "ltr",
       "ready": true,
-      "audioOnly": true,
       "narration": true,
       "video": false
     }
