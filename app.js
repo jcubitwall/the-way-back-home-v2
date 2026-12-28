@@ -498,11 +498,20 @@ async function speak() {
   start(0); setCap(me, 0); tick();
   if (me + 1 < N && SPEAKS && !DEMO) loadBuf(url(`audio/${L}/${S.pages[me + 1].id}.mp3`)).catch(() => {});
 }
+// iPhones treat this kind of page sound like a game's and mute it when the phone is on silent. While the book is
+// read aloud, say it is something to listen to, like a video ("playback", iOS 17+); other phones ignore this.
+let sessT = 0;
+function soundSession(on) {
+  clearTimeout(sessT);
+  const set = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} };
+  if (on) set('playback'); else sessT = setTimeout(() => set('auto'), 3000);   // after the music has faded out
+}
 function setRead(on) {
   reading = on; book.classList.toggle('listening', on);
   const b = $('#read'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? UI.stop : UI.read); b.title = on ? UI.stop : UI.read;
   b.innerHTML = on ? ICON.pause : ICON.speaker;
   document.querySelectorAll('[data-listen]').forEach(l => { l.setAttribute('aria-pressed', on); const ic = l.querySelector('svg'); if (ic) ic.outerHTML = on ? ICON.pause : ICON.speaker; });
+  soundSession(on);
   if (on) { ensureAudio(); speak(); setTimeout(() => reading && warmMood(), 2500); } else { run++; stopNarr(); stopSfx(); musicStop(); setCap(cur, -1); }
   hud(!on); fitAll();
 }
