@@ -79,6 +79,7 @@ html,body{margin:0;background:#e9e7ef;color:var(--ink);font-family:var(--body)}
 .cover .shade{position:absolute;left:-.125in;right:-.125in;bottom:-.125in;height:3.2in;background:linear-gradient(180deg,rgba(20,14,40,0),rgba(20,14,40,.62) 50%,rgba(20,14,40,.8))}
 .cover .words{position:absolute;left:.3in;right:.3in;bottom:.5in;text-align:center;color:#fff}
 .cover h1{margin:0;font:900 31pt/1 var(--display)}
+[lang=pdt] .cover h1{line-height:1.18}  /* the j of Wajch hangs down onto the dots of Hüs */
 .cover .tag{display:inline-block;margin:.12in 0 0;padding:.05in .16in;border-radius:999px;background:var(--gold);color:#2B2233;font:800 9pt var(--display)}
 
 /* text panels (back, A-B-C, prayer) */
@@ -222,9 +223,10 @@ html,body{margin:0;background:#e9e7ef;color:var(--ink);font-family:var(--body)}
     let lib = null;
     const loadLib = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'pdf-lib.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); }));
     const hexRGB = h => { const n = parseInt(h.slice(1), 16); return PDFLib.rgb((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); };
+    const SUF = L === 'en' ? '' : '-' + L;   // each language with its own tract words has its own templates
     const makePdf = async size => {
       await loadLib();
-      const [boxes, bytes] = await Promise.all([get('resources/tract-boxes.json'), fetch(`resources/tract-${size}.pdf`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })]);
+      const [boxes, bytes] = await Promise.all([get(`resources/tract-boxes${SUF}.json`), fetch(`resources/tract-${size}${SUF}.pdf`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })]);
       const bx = boxes[size], doc = await PDFLib.PDFDocument.load(bytes), pg = doc.getPage(0), H = pg.getHeight();
       const reg = await doc.embedFont(PDFLib.StandardFonts.Helvetica), bold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
       const R = (b, k) => ({ x: b.x * 72, y: H - (b.y + b.h) * 72, w: b.w * 72, h: b.h * 72 });   // inches from top-left -> PDF points

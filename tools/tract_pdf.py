@@ -6,12 +6,15 @@
 
 The templates leave the QR code and link blank; tract.html draws the reader's QR code, link and details into them
 with pdf-lib when Print is pressed. Re-run after any change to the tract's text, pictures or layout:
-    python3 -m http.server 8765 &   then   python3 tools/tract_pdf.py
+    python3 -m http.server 8765 &   then   python3 tools/tract_pdf.py [code]
+A language other than English writes its own files: tract-tabloid-<code>.pdf, tract-bleed-<code>.pdf, tract-boxes-<code>.json
 Needs Playwright's Chromium (Chromium writes PDFs at the exact @page size).
 """
-import asyncio, glob, json
+import asyncio, glob, json, sys
 from playwright.async_api import async_playwright
 
+LANG = sys.argv[1] if len(sys.argv) > 1 else 'en'
+SUF = '' if LANG == 'en' else '-' + LANG
 SIZES = {'tabloid': ('17in', '11in', ''), 'bleed': ('17.25in', '11.25in', '&bleed=1')}
 
 async def main():
@@ -21,9 +24,9 @@ async def main():
         b = await p.chromium.launch(executable_path=exe) if exe else await p.chromium.launch()
         for size, (w, h, extra) in SIZES.items():
             pg = await b.new_page(viewport={'width': 1800, 'height': 1200})
-            await pg.goto(f'http://localhost:8765/tract.html?lang=en&base=1{extra}')
+            await pg.goto(f'http://localhost:8765/tract.html?lang={LANG}&base=1{extra}')
             await pg.evaluate("localStorage.clear()")
-            await pg.goto(f'http://localhost:8765/tract.html?lang=en&base=1{extra}')
+            await pg.goto(f'http://localhost:8765/tract.html?lang={LANG}&base=1{extra}')
             await pg.wait_for_load_state('networkidle'); await pg.wait_for_timeout(800)
             await pg.emulate_media(media='print')
             boxes = await pg.evaluate("""() => {
@@ -38,10 +41,10 @@ async def main():
             r, g_, b_ = [int(v) for v in boxes['card'].replace('rgba(', '').replace('rgb(', '').replace(')', '').split(',')[:3]]
             boxes['card'] = '#%02x%02x%02x' % (r, g_, b_)
             out[size] = boxes
-            await pg.pdf(path=f'resources/tract-{size}.pdf', width=w, height=h, print_background=True, prefer_css_page_size=True)
+            await pg.pdf(path=f'resources/tract-{size}{SUF}.pdf', width=w, height=h, print_background=True, prefer_css_page_size=True)
             print(size, boxes)
             await pg.close()
         await b.close()
-    json.dump(out, open('resources/tract-boxes.json', 'w'), indent=1)
+    json.dump(out, open(f'resources/tract-boxes{SUF}.json', 'w'), indent=1)
 
 asyncio.run(main())
