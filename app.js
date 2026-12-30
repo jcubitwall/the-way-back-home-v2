@@ -506,12 +506,28 @@ function soundSession(on) {
   const set = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} };
   if (on) set('playback'); else sessT = setTimeout(() => set('auto'), 3000);   // after the music has faded out
 }
+// a phone keeps its screen on for a video, but this book is pictures, short clips and sound, so the phone thinks nobody
+// is using it, dims and locks. While the book is read aloud, ask it to stay awake; the phone may say no (low battery).
+let wake = null, wakeAsk = false;
+async function stayAwake() {
+  if (!reading) { const w = wake; wake = null; if (w) w.release().catch(() => {}); return; }
+  if (wake || wakeAsk || document.hidden || !navigator.wakeLock) return;
+  wakeAsk = true;
+  try {
+    const w = await navigator.wakeLock.request('screen'); wake = w;
+    w.addEventListener('release', () => { if (wake === w) wake = null; });
+  } catch (e) {}
+  wakeAsk = false;
+  if (!reading) stayAwake();   // stopped while the phone was still answering
+}
+// the phone drops the request when the reader leaves the page: ask again when they come back
+document.addEventListener('visibilitychange', () => { if (!document.hidden && reading) stayAwake(); });
 function setRead(on) {
   reading = on; book.classList.toggle('listening', on);
   const b = $('#read'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? UI.stop : UI.read); b.title = on ? UI.stop : UI.read;
   b.innerHTML = on ? ICON.pause : ICON.speaker;
   document.querySelectorAll('[data-listen]').forEach(l => { l.setAttribute('aria-pressed', on); const ic = l.querySelector('svg'); if (ic) ic.outerHTML = on ? ICON.pause : ICON.speaker; });
-  soundSession(on);
+  soundSession(on); stayAwake();
   if (on) { ensureAudio(); speak(); setTimeout(() => reading && warmMood(), 2500); } else { run++; stopNarr(); stopSfx(); musicStop(); setCap(cur, -1); }
   hud(!on); fitAll();
 }
