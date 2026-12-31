@@ -4,6 +4,7 @@ sentence by sentence with the narration, music underneath.
 
     python3 tools/video.py es              # needs audio/es/*.mp3 (tools/narrate.py)
     python3 tools/video.py es --no-music
+    python3 tools/video.py pdt --youtube=DIR   # best quality, louder, for uploading to YouTube; saved in DIR, not in the site
     python3 tools/video.py en --silent     # no recordings yet: captions at reading pace, music only (for checking)
 
 Writes video/The-Way-Back-Home_ES.mp4 (1080×1920, H.264). Pages are photographed from the real
@@ -22,7 +23,9 @@ W, H, FPS = 1080, 1920, 25
 FADE = 0.35      # crossfade between captions
 TURN = 0.5       # page turn: the next page slides up, as in the book (a crossfade looked like a blurry double image)
 GAP = 0.9        # quiet moment after each page's narration
-MUSIC = 0.21     # music level under the narrator
+MUSIC = 0.294    # music level under the narrator, as in the reader (MUSIC_DUCK in app.js)
+XFADE = 3.5      # one piece blends into the next around the page turn, as in the reader
+YT = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--youtube=')), None)
 SFX = 0.75       # scene sounds, as in the reader
 HOLD = 1.2       # a scene page holds this long after its last scene ends
 SOFTX = 0.15     # crossfade when the blur behind the text switches to a scene's last frame
@@ -120,7 +123,7 @@ def assemble(stills, out, alpha=False):
         prev = f'[x{k}]'
     script = out + '.filter'
     open(script, 'w').write(';\n'.join(fc))
-    enc = ['-c:v', 'qtrle', '-pix_fmt', 'argb'] if alpha else ['-c:v', 'libx264', '-preset', 'fast', '-tune', 'stillimage', '-crf', '20', '-pix_fmt', 'yuv420p']
+    enc = ['-c:v', 'qtrle', '-pix_fmt', 'argb'] if alpha else ['-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '14' if YT else '20', '-pix_fmt', 'yuv420p']
     run(cmd + ['-filter_complex_script', script, '-map', prev, *enc, '-r', str(FPS), out])
 
 
@@ -164,7 +167,7 @@ def scene_page(i, page, tmp):
     fc.append(f'{cur}[top]overlay=0:0,format=yuv420p,trim=duration={T:.3f},setpts=PTS-STARTPTS[out]')
     script = os.path.join(tmp, f'{i:02d}-scene.filter'); open(script, 'w').write(';\n'.join(fc))
     out = os.path.join(tmp, f'{i:02d}.mp4')
-    run(cmd + ['-filter_complex_script', script, '-map', '[out]', '-c:v', 'libx264', '-preset', 'fast', '-crf', '20',
+    run(cmd + ['-filter_complex_script', script, '-map', '[out]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14' if YT else '20',
                '-pix_fmt', 'yuv420p', '-r', str(FPS), out])
     return out
 
@@ -182,17 +185,40 @@ def join(videos, lens, out):
     script = out + '.filter'; open(script, 'w').write(';\n'.join(fc))
     # CRF 28 'slow': the scenes move, so this keeps a whole book near 55–75 MB (GitHub's limit is 100 MB per file)
     # with no visible loss on a phone (checked 16 Oct 2026 against CRF 21, which made 161 MB)
-    run(cmd + ['-filter_complex_script', script, '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow',
-               '-crf', '28', '-pix_fmt', 'yuv420p', '-r', str(FPS), out])
+    run(cmd + ['-filter_complex_script', script, '-map', '[v]', '-c:v', 'libx264', '-preset', 'medium' if YT else 'slow',
+               '-crf', '18' if YT else '28', '-pix_fmt', 'yuv420p', '-r', str(FPS), out])
 
 
-def envelope(events):
-    """ffmpeg volume expression for the music: 1, except where a scene hushes it (to 0 over 2.5 s) and lets it rise again."""
-    e = '1'
-    for a, b, r in sorted(events, reverse=True):   # hush at a, rise at b over r seconds
-        e = (f"if(lt(t,{a:.3f}),{e},if(lt(t,{a + 2.5:.3f}),1-(t-{a:.3f})/2.5,if(lt(t,{b:.3f}),0,"
-             f"if(lt(t,{b + r:.3f}),(t-{b:.3f})/{r},1))))")
-    return e
+def music_track(plan, hush, out):
+    """The whole book's music, mixed as the reader does it: pieces blend into each other around the page turn, a page that
+    outlasts its piece gets a fresh copy fading in 5 s before the end, and a scene can hush the music and let it rise again."""
+    import numpy as np
+    SR = 44100
+    groups, at = [], 0.0                       # runs of pages with the same piece: [mood, from, to]
+    for p in plan:
+        if groups and groups[-1][0] == p['mood']: groups[-1][2] = at + p['len']
+        else: groups.append([p['mood'], at, at + p['len']])
+        at += p['len']
+    mix = np.zeros((int(at * SR) + SR, 2), np.float32)
+    up = lambda n: np.sin(np.linspace(0, np.pi / 2, n, dtype=np.float32))[:, None]   # equal power
+    for g, (mood, a, b) in enumerate(groups):
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path('music', f'cue_{mood}.mp3'), '-ar', str(SR), '-ac', '2', '-f', 'f32le', '-'], capture_output=True).stdout
+        piece = np.frombuffer(raw, np.float32).reshape(-1, 2)
+        a0 = max(0.0, a - (XFADE / 2 if g else 0)); b0 = b + (XFADE / 2 if g < len(groups) - 1 else 0)
+        need = int((b0 - a0) * SR); tr = np.zeros((need, 2), np.float32); pos, n5 = 0, 5 * SR
+        while pos < need:
+            c = piece.copy()
+            if pos: c[:n5] *= up(n5)
+            if pos + len(c) < need: c[-n5:] *= up(n5)[::-1]
+            k = min(len(c), need - pos); tr[pos:pos + k] += c[:k]; pos += len(piece) - n5
+        n = int((XFADE if g else 1.5) * SR); tr[:n] *= up(n)
+        n = int((XFADE if g < len(groups) - 1 else 4) * SR); tr[-n:] *= up(n)[::-1]
+        i = int(a0 * SR); mix[i:i + need] += tr[:len(mix) - i]
+    t = np.arange(len(mix), dtype=np.float32) / SR
+    for a, b, rise in hush:
+        mix *= np.interp(t, [a, a + 2.5, max(b, a + 2.5), max(b, a + 2.5) + rise], [1, 0, 0, 1]).astype(np.float32)[:, None]
+    mix *= MUSIC
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', out], input=mix[:int(at * SR)].tobytes(), check=True)
 
 
 def main():
@@ -277,25 +303,9 @@ def main():
             at += p['len']
 
         mus = None
-        if music:   # one continuous piece per run of pages with the same mood, faded at the joins
-            groups = []
-            for p in plan:
-                if groups and groups[-1][0] == p['mood']:
-                    groups[-1][1] += p['len']
-                else:
-                    groups.append([p['mood'], p['len']])
-            mparts = []
-            for k, (mood, L) in enumerate(groups):
-                f = os.path.join(tmp, f'm{k:02d}.wav')
-                run(['ffmpeg', '-y', '-stream_loop', '-1', '-i', path('music', f'cue_{mood}.mp3'), '-af',
-                     f'atrim=0:{L:.3f},afade=t=in:d=1.5,afade=t=out:st={max(0, L - 1.5):.3f}:d=1.5,volume={MUSIC}', '-ar', '44100', '-ac', '2', f])
-                mparts.append(f)
-            ml = os.path.join(tmp, 'm.txt'); open(ml, 'w').write(''.join(f"file '{x}'\n" for x in mparts))
+        if music:
             mus = os.path.join(tmp, 'music.wav')
-            run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', ml, '-c', 'copy', mus])
-            if hush:
-                m2 = os.path.join(tmp, 'music2.wav')
-                run(['ffmpeg', '-y', '-i', mus, '-af', f"volume='{envelope(hush)}':eval=frame", m2]); mus = m2
+            music_track(plan, hush, mus)
 
         ins, fc, mix = ['-i', voice], [], ['[0:a]']
         if mus:
@@ -310,11 +320,14 @@ def main():
         else:
             audio = voice
 
-        os.makedirs(path('video'), exist_ok=True)
         out = path('video', f'The-Way-Back-Home_{code.upper()}.mp4')
-        run(['ffmpeg', '-y', '-i', picture, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
+        if YT:   # YouTube plays at about -14 LUFS and never turns a quiet video up: raise it, with a limiter for the loud scenes
+            out = os.path.join(YT, os.path.basename(out)); loud = os.path.join(tmp, 'loud.wav')
+            run(['ffmpeg', '-y', '-i', audio, '-af', 'volume=4.5dB,aresample=192000,alimiter=limit=0.75:level=false:attack=5:release=80', '-ar', '48000', loud]); audio = loud
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        run(['ffmpeg', '-y', '-i', picture, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k' if YT else '160k',
              '-shortest', '-movflags', '+faststart', out])
-        print(f'Saved video/{os.path.basename(out)} ({os.path.getsize(out) / 1e6:.0f} MB). Set "video": true for {code} in content/languages.json and run tools/build.py so the menu offers it.')
+        print(f'Saved {out} ({os.path.getsize(out) / 1e6:.0f} MB)' if YT else f'Saved video/{os.path.basename(out)} ({os.path.getsize(out) / 1e6:.0f} MB). Set "video": true for {code} in content/languages.json and run tools/build.py so the menu offers it.')
     finally:
         if '--keep' not in sys.argv:
             shutil.rmtree(tmp, ignore_errors=True)
