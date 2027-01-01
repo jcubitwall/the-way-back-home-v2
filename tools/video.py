@@ -24,6 +24,8 @@ FADE = 0.35      # crossfade between captions
 TURN = 0.5       # page turn: the next page slides up, as in the book (a crossfade looked like a blurry double image)
 GAP = 0.9        # quiet moment after each page's narration
 MUSIC = 0.294    # music level under the narrator, as in the reader (MUSIC_DUCK in app.js)
+TO709 = 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p'   # HD colours; without it players show the colours slightly wrong
+TAGS = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv']
 XFADE = 3.5      # one piece blends into the next around the page turn, as in the reader
 YT = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--youtube=')), None)
 SFX = 0.75       # scene sounds, as in the reader
@@ -51,7 +53,10 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 
 BOTTOM_CSS = '.pg .soft,.pg .shade,.pg .txt{visibility:hidden!important}'
-TOP_CSS = ('.pg>.bg,.pg .art{visibility:hidden!important}'
+# no fades while photographing: the page background takes 0.5 s to fade, and a picture taken during that left a dark veil
+# over the start of every scene page (31 Dec 2026)
+TOP_CSS = ('*,*::before,*::after{transition:none!important;animation:none!important}'
+           '.pg>.bg,.pg .art{visibility:hidden!important}'
            'html,body,.book,.track,.pg,.stage{background:transparent!important}')
 JS_LAYER = "css => { let s = document.getElementById('vlayer'); if (!s) { s = document.createElement('style'); s.id = 'vlayer'; document.head.appendChild(s); } s.textContent = css; }"
 JS_SOFT = """([i, name]) => { const sec = document.querySelectorAll('section.pg')[i];
@@ -65,6 +70,7 @@ def photograph(code, plan, tmp):
     """Open the real reader once and photograph every page and caption at 1080×1920. Scene pages get a bottom
     layer (the picture) and see-through top layers (blur, shade, caption) for every caption and blur variant."""
     from playwright.sync_api import sync_playwright
+    from PIL import Image
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{srv.server_address[1]}/'
@@ -97,6 +103,9 @@ def photograph(code, plan, tmp):
                         show(i, k, page['kind'])
                         out = os.path.join(tmp, f'{i:02d}-top-{v}-{k:02d}.png')
                         pg.screenshot(path=out, omit_background=True)
+                        veil = Image.open(out).convert('RGBA').getchannel('A').crop((0, H // 4, W, H // 3)).resize((1, 1), Image.BOX).getpixel((0, 0))
+                        if veil > 40:
+                            sys.exit(f'The words layer of page {i}, sentence {k} is not see-through ({veil}/255): it would veil the picture.')
                         page['tops'][(v, k)] = out
                 pg.evaluate(JS_SOFT, [i, None])
                 pg.evaluate(JS_LAYER, '')
@@ -110,12 +119,12 @@ def assemble(stills, out, alpha=False):
     """One pass: every still shows for its time, then crossfades into the next.
     stills = [(png, seconds shown, crossfade into the next)]. alpha=True keeps transparency (for a top layer)."""
     cmd, fc = ['ffmpeg', '-y', '-hide_banner'], []
-    pix = 'rgba' if alpha else 'yuv420p'
+    pix = 'format=rgba' if alpha else TO709
     for k, (f, d, fade) in enumerate(stills):
         cmd += ['-i', f]
         L = d + (fade if k < len(stills) - 1 else 0)
         # the picture is read once and repeated (reading it again for every frame is very slow)
-        fc.append(f'[{k}:v]format={pix},setsar=1,fps={FPS},tpad=stop_mode=clone:stop_duration={L:.3f},trim=duration={L:.3f},setpts=PTS-STARTPTS[s{k}]')
+        fc.append(f'[{k}:v]{pix},setsar=1,fps={FPS},tpad=stop_mode=clone:stop_duration={L:.3f},trim=duration={L:.3f},setpts=PTS-STARTPTS[s{k}]')
     prev, t = '[s0]', 0.0
     for k in range(1, len(stills)):
         t += stills[k - 1][1]
@@ -123,7 +132,7 @@ def assemble(stills, out, alpha=False):
         prev = f'[x{k}]'
     script = out + '.filter'
     open(script, 'w').write(';\n'.join(fc))
-    enc = ['-c:v', 'qtrle', '-pix_fmt', 'argb'] if alpha else ['-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '14' if YT else '20', '-pix_fmt', 'yuv420p']
+    enc = ['-c:v', 'qtrle', '-pix_fmt', 'argb'] if alpha else ['-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '14' if YT else '20', '-pix_fmt', 'yuv420p', *TAGS]
     run(cmd + ['-filter_complex_script', script, '-map', prev, *enc, '-r', str(FPS), out])
 
 
@@ -164,11 +173,11 @@ def scene_page(i, page, tmp):
             n_in += 1; cur = f'[g{j}]'
     cmd += ['-i', top]
     fc.append(f'[{n_in}:v]format=rgba,fps={FPS}[top]')
-    fc.append(f'{cur}[top]overlay=0:0,format=yuv420p,trim=duration={T:.3f},setpts=PTS-STARTPTS[out]')
+    fc.append(f'{cur}[top]overlay=0:0:format=gbrp,{TO709},trim=duration={T:.3f},setpts=PTS-STARTPTS[out]')
     script = os.path.join(tmp, f'{i:02d}-scene.filter'); open(script, 'w').write(';\n'.join(fc))
     out = os.path.join(tmp, f'{i:02d}.mp4')
     run(cmd + ['-filter_complex_script', script, '-map', '[out]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14' if YT else '20',
-               '-pix_fmt', 'yuv420p', '-r', str(FPS), out])
+               '-pix_fmt', 'yuv420p', *TAGS, '-r', str(FPS), out])
     return out
 
 
@@ -186,7 +195,7 @@ def join(videos, lens, out):
     # CRF 28 'slow': the scenes move, so this keeps a whole book near 55–75 MB (GitHub's limit is 100 MB per file)
     # with no visible loss on a phone (checked 16 Oct 2026 against CRF 21, which made 161 MB)
     run(cmd + ['-filter_complex_script', script, '-map', '[v]', '-c:v', 'libx264', '-preset', 'medium' if YT else 'slow',
-               '-crf', '18' if YT else '28', '-pix_fmt', 'yuv420p', '-r', str(FPS), out])
+               '-crf', '18' if YT else '28', '-pix_fmt', 'yuv420p', *TAGS, '-r', str(FPS), out])
 
 
 def music_track(plan, hush, out):
