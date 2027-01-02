@@ -32,9 +32,10 @@ h2 small{display:block;font-family:var(--body);font-weight:400;font-size:15px;co
 .meta{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
 .acts{display:flex;gap:10px;margin-top:12px}
 .act{flex:1;font:700 16px var(--body);border:0;border-radius:999px;padding:11px 10px;cursor:pointer;background:var(--sky);color:#fff}
+a.act{text-align:center;text-decoration:none}
 .act.share{background:rgba(47,127,217,.12);color:var(--sky)}
 .act:active{transform:translateY(1px)}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:92vw;background:rgba(20,20,30,.92);color:#fff;font:600 15px/1.4 var(--body);padding:11px 18px;border-radius:16px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:min(92vw,440px);background:rgba(20,20,30,.92);color:#fff;font:600 15px/1.4 var(--body);padding:11px 18px;border-radius:16px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
 .toast.on{opacity:1}
 .item img{width:84px;height:109px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);flex:none;background:#fff}
 .txt{flex:1;min-width:0}
@@ -113,6 +114,18 @@ footer{color:var(--soft);font-size:13px;line-height:1.6;margin:26px 4px 0}
       <div class="acts"><button class="act print" type="button">🖨️ Print</button><button class="act share" type="button">📤 Share</button></div>
     </div>
   </div>
+
+  <h2>Video<small>The whole book as one video, to watch or to show others.</small></h2>
+  <div class="list">
+    <div class="item" data-kind="page" data-title="De Wajch no Hüs (video)">
+      <a class="open" href="video/pdt/">
+      <img src="resources/video-pdt.webp" style="height:106px" alt="" loading="lazy">
+      <span class="txt"><b>De Wajch no Hüs</b><span class="age">Plautdietsch</span>
+        <p>All the pages with the narrator, the music and the words as they are spoken.</p><span class="meta">Video · 9 minutes, 101 MB. Best on Wi-Fi.</span></span>
+    </a>
+      <div class="acts"><a class="act save" href="video/pdt/De-Wajch-no-Hues.mp4" download="De-Wajch-no-Hues.mp4">⬇️ Download</a><button class="act share" type="button">📤 Share</button></div>
+    </div>
+  </div>
   <footer>Free to print and share, not for sale. The lessons are in English.</footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -133,13 +146,21 @@ fetch('content/languages.json').then(function (r) { return r.json(); }).then(fun
   sel.onchange = function () { setPrintLang(sel.value); };
 }).catch(function () { document.querySelector('.pick').hidden = true; });
 var toastT;
-function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { e.classList.remove('on'); }, 3500); }
+function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { e.classList.remove('on'); }, t.length > 60 ? 8000 : 3500); }
 var touch = matchMedia('(pointer:coarse)').matches;
+// the video: a book installed on an iPhone's home screen can't download by itself, so there the video's own page opens in Safari
+document.querySelectorAll('.save').forEach(function (b) {
+  b.onclick = function (e) {
+    if (navigator.standalone) { e.preventDefault(); window.open(b.closest('.item').querySelector('.open').href, '_blank'); return; }
+    toast(/iPhone|iPad/.test(navigator.userAgent) ? 'When it’s done: tap the arrow by the address bar, open the video, then Share → Save Video.' : 'Downloading the video…');
+  };
+});
 document.querySelectorAll('.item').forEach(function (it) {
   var a = it.querySelector('.open'), pdf = it.dataset.kind === 'pdf', title = 'The Way Back Home · ' + it.dataset.title;
   // Print: a printable page prints itself; a PDF prints straight from here on a computer, and opens in the phone's
   // viewer on a phone (where Print is in its Share or ⋮ menu)
-  it.querySelector('.print').onclick = function () {
+  var pr = it.querySelector('.print');
+  if (pr) pr.onclick = function () {
     var href = a.href;
     if (/classprint\.html/.test(href)) { location.href = href + (L ? '&lang=' + L : ''); return; }
     if (!pdf) { window.open(href + (href.indexOf('?') < 0 ? '?' : '&') + 'print', '_blank'); return; }
